@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Kanit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Prompt", "Kanit", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B0D12;
+    color: #F3F4F6;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input {
+    font-family: inherit;
+  }
+}
+
+/* Smooth compositor-only page & element transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes vinylRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes barPulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes vizWave {
+  0%, 100% {
+    transform: scaleY(0.22);
+    opacity: 0.65;
+  }
+  35% {
+    transform: scaleY(0.95);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(0.45);
+    opacity: 0.85;
+  }
+}
+
+@keyframes statsGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-next {
+  animation: slideInFromRight 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-prev {
+  animation: slideInFromLeft 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-result-enter {
+  animation: fadeInScale 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-vinyl {
+  animation: vinylRotate 16s linear infinite;
+}
+
+.animate-vinyl-paused {
+  animation: vinylRotate 16s linear infinite;
+  animation-play-state: paused;
+}
+
+.animate-toast {
+  animation: toastPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: barPulse 1.1s ease-in-out infinite;
+}
+
+.viz-bar {
+  transform-origin: bottom;
+  animation: vizWave 1.25s ease-in-out infinite;
+}
+
+.viz-bar-idle {
+  transform: scaleY(0.24);
+  opacity: 0.38;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.stat-bar-fill {
+  transform-origin: left;
+  animation: statsGrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle vinyl groove gradient overlay */
+.vinyl-disc {
+  background:
+    radial-gradient(circle at center, #0b0d12 0 13%, #1e222e 13.5% 15.5%, #11131a 16% 100%),
+    repeating-radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-slide-next,
+  .animate-slide-prev,
+  .animate-result-enter,
+  .animate-vinyl,
+  .animate-toast,
+  .eq-bar,
+  .viz-bar,
+  .stat-bar-fill {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

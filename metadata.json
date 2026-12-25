@@ -1,0 +1,6 @@
+{
+  "name": "เพลย์ลิสต์บอกนิสัย",
+  "description": "เกมมินิทายใจจากสไตล์การฟังเพลงและศิลปินที่ชอบ ลึกๆ แล้วคุณเป็นคนแบบไหน? เล่นจบใน 5 คำถาม พร้อมแชร์ผลลัพธ์ลงสตอรี่ได้ทันที",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
